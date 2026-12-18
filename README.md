@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/img/logo.webp" alt="CALM" width="120">
+
 ## Learning from Last-Mile Failures in Fine-Grained Robotic Manipulation
 
 <p align="center"><b>ICLR 2027</b></p>
