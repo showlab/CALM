@@ -21,8 +21,23 @@
 <p align="center"><sup>*</sup> equal contribution &nbsp;&middot;&nbsp; <sup>&dagger;</sup> corresponding author</p>
 
 <p align="center">
-📄 <a href="https://openreview.net/forum?id=mDNXLt7gYB">Paper</a> &nbsp;|&nbsp;
+📄 <a href="https://arxiv.org/abs/2612.30370">Paper</a> &nbsp;|&nbsp;
 🌐 <a href="https://showlab.github.io/CALM/">Project Page</a>
 </p>
 
 </div>
+
+---
+
+## 📌 Citation
+
+If you find CALM useful, please cite:
+
+```bibtex
+@article{chen2026learning,
+  title={Learning from last-mile failures in fine-grained robotic manipulation},
+  author={Chen, Yanzhe and Bai, Zechen and Cao, Zhijun and Lin, Yiqi and Liang, Guoqiang and Ma, Kevin Yuchen and Shou, Mike Zheng},
+  journal={arXiv preprint arXiv:2612.30370},
+  year={2026}
+}
+```

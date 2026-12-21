@@ -126,6 +126,15 @@ h2 { font-size: 31px; font-weight: 700; line-height: 1.15; letter-spacing: -.022
 .just { text-align: justify; hyphens: auto; -webkit-hyphens: auto }
 .abs { max-width: 760px; margin: 0 auto }
 .abs p { margin-top: 12px; line-height: 1.7 }
+/* BibTeX, as on Show-Harness and RUIBench: one block per field, so a long field wraps under itself (four columns in),
+   and authors are unbreakable "Last, First and" units, so lines only break after an "and" */
+.bib { position: relative; margin-top: 16px }
+.bibtex { padding: 16px 18px; background: #fff; border: 1px solid var(--rule); border-radius: 12px; color: var(--ink); font: 13px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace }
+.bibtex > div { white-space: pre-wrap }
+.bibtex > .f { padding-left: 4ch; text-indent: -2ch }
+.bibtex .au { white-space: nowrap }
+.bib button { position: absolute; top: 10px; right: 10px; height: 30px; padding: 0 14px; border: 0; border-radius: 999px; background: #111820; color: #fff; font-size: 13px; font-weight: 700; transition: background .2s }
+.bib button:hover { background: #000 }
 .fig { padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--sh-1) }
 .fig img { width: 100%; height: auto }
 .cap { margin: 10px 15px 0; font-size: 13.5px; line-height: 1.55; color: var(--muted) }
@@ -313,6 +322,7 @@ footer { padding: 20px 0 24px; border-top: 1px solid var(--line); text-align: ce
   .topbar .mark { display: none } .topbar nav { margin: 0 auto }
   .pb { overflow-x: auto } table { min-width: 760px }
 }
+@media (max-width: 600px) { .topbar nav a { padding: 5px 7px } }   /* six links and Paper still fit in a 480 px window */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }
@@ -340,8 +350,9 @@ footer { padding: 20px 0 24px; border-top: 1px solid var(--line); text-align: ce
       <a href="#method">Method</a>
       <a href="#tasks">Tasks</a>
       <a href="#results">Results</a>
+      <a href="#cite">Cite</a>
     </nav>
-    <a class="tb-btn" href="https://openreview.net/pdf?id=mDNXLt7gYB" target="_blank" rel="noopener">Paper</a>
+    <a class="tb-btn" href="https://arxiv.org/abs/2612.30370" target="_blank" rel="noopener">Paper</a>
   </div>
   <div class="prog" id="prog" aria-hidden="true"></div>
 </header>
@@ -367,7 +378,7 @@ footer { padding: 20px 0 24px; border-top: 1px solid var(--line); text-align: ce
     <p class="affil"><a href="https://sites.google.com/view/showlab" target="_blank" rel="noopener">Show Lab</a>, National University of Singapore</p>
     <p class="eq-note"><sup class="eq">*</sup>Equal contribution<span class="sep">·</span><sup>†</sup>Corresponding author</p>
     <div class="pills">
-      <a class="pill" href="https://openreview.net/pdf?id=mDNXLt7gYB" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.500 1.500H4A1.500 1.500 0 0 0 2.500 3v10A1.500 1.500 0 0 0 4 14.500h8a1.500 1.500 0 0 0 1.500-1.500V5.500z"/><path d="M9.500 1.500v4h4M5.500 8.500h5M5.500 11.200h3.500"/></svg>Paper</a>
+      <a class="pill" href="https://arxiv.org/abs/2612.30370" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.500 1.500H4A1.500 1.500 0 0 0 2.500 3v10A1.500 1.500 0 0 0 4 14.500h8a1.500 1.500 0 0 0 1.500-1.500V5.500z"/><path d="M9.500 1.500v4h4M5.500 8.500h5M5.500 11.200h3.500"/></svg>Paper</a>
       <a class="pill" href="#tasks"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M6.6 5.9v4.2L10 8z"/></svg>Tasks</a>
       <a class="pill" href="#results"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12M4 11V8M8 11V3M12 11V6"/></svg>Results</a>
     </div>
@@ -544,6 +555,23 @@ footer { padding: 20px 0 24px; border-top: 1px solid var(--line); text-align: ce
     </div>
 
   </div>
+</section>
+
+<section class="sec tint" id="cite">
+  <div class="wrap"><div class="abs rv">
+    <h2>BibTeX</h2>
+    <div class="bib">
+      <button type="button" id="copy-bib" aria-live="polite">Copy</button>
+      <div class="bibtex" id="bibtex">
+        <div>@article{chen2026learning,</div>
+        <div class="f">title={Learning from last-mile failures in fine-grained robotic manipulation},</div>
+        <div class="f">author={<span class="au">Chen, Yanzhe and</span> <span class="au">Bai, Zechen and</span> <span class="au">Cao, Zhijun and</span> <span class="au">Lin, Yiqi and</span> <span class="au">Liang, Guoqiang and</span> <span class="au">Ma, Kevin Yuchen and</span> <span class="au">Shou, Mike Zheng</span>},</div>
+        <div class="f">journal={arXiv preprint arXiv:2612.30370},</div>
+        <div class="f">year={2026}</div>
+        <div>}</div>
+      </div>
+    </div>
+  </div></div>
 </section>
 </main>
 <footer>Show Lab, National University of Singapore</footer>
@@ -1016,6 +1044,19 @@ function barRow([s, X, w], y, name, v, { label, who, c = "var(--grey)", us, tip,
   });
   pairs(rowsChart($("#c-long"), "Successes out of 30 rollouts on two six-stage tasks", { x0: 112, x1: 330, max: 30, ticks: [0, 10, 20, 30] }), [62, 128], [["Setting Table", "settable"], ["Cleaning Up", "cleanup"]].map(([n, id]) => [n, ".k", m => `lhr.${m}.def.${id}`]), "rollouts");
   pairs(rowsChart($("#c-rc"), "Success on RoboCasa composites by number of stages", { x0: 112, x1: 330, max: 80, ticks: [0, 20, 40, 60, 80] }), [36, 95, 154], [["2–3 stages", "g23"], ["4–5 stages", "g45"], ["6 or more stages", "g6"]].map(([n, id]) => [n, ".avg", m => `lhc.${m}.def.${id}`]), "episodes");
+})();
+
+/* ---------- BibTeX: Copy puts the entry on the clipboard, two spaces before each field; without clipboard access
+   it selects the entry instead ---------- */
+(() => {
+  const b = $("#copy-bib"), box = $("#bibtex");
+  const text = () => [...box.children].map(d => (d.classList.contains("f") ? "  " : "") + d.textContent).join("\n");
+  let t;
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(text()); b.textContent = "Copied" }
+    catch { const r = document.createRange(); r.selectNodeContents(box); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Selected" }
+    clearTimeout(t); t = setTimeout(() => { b.textContent = "Copy" }, 1600);
+  });
 })();
 
 /* ---------- entrance, top bar ---------- */
